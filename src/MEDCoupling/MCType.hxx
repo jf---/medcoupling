@@ -29,7 +29,7 @@
 namespace MEDCoupling
 {
   using mcIdType = ::mcIdType;
-  using Int64 = std::int64_t;
+  using Int64 = long;  // ARM64: match med_int
   using Int32 = std::int32_t;
 
   class DataArrayInt32;

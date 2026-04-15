@@ -1,0 +1,24 @@
+[workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64"]
+
+[dependencies]
+python = ">=3.10,<3.13"
+numpy = "*"
+cmake = "*"
+swig = ">=4.0.2"
+libmed = "*"
+hdf5 = "*"
+libboost-devel = "*"
+zlib = "*"
+libxml2 = "*"
+c-compiler = "*"
+cxx-compiler = "*"
+make = "*"
+pytest = "*"
+pytest-xdist = "*"
+
+[tasks]
+build = { cmd = "bash scripts/build.sh", description = "Build medcoupling from source" }
+test = { cmd = "python -m pytest src/PyWrapping/TestPyWrapGathered_medcoupling.py -v --tb=short", description = "Run medcoupling Python test suite" }
+verify = { cmd = "python -c 'import medcoupling; print(\"medcoupling OK\")'", description = "Quick import check" }

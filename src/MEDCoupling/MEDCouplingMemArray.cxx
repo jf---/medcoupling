@@ -3653,7 +3653,7 @@ MCAuto<DataArrayInt64> DataArrayInt32::convertToInt64Arr() const
   ret->alloc(this->getNumberOfTuples(),this->getNumberOfComponents());
   ret->copyStringInfoFrom(*this);
   const std::int32_t *pt(this->begin());
-  std::for_each(ret->getPointer(),ret->getPointer()+ret->getNbOfElems(),[&pt](std::int64_t& val) { val = std::int64_t(*pt++); });
+  std::for_each(ret->getPointer(),ret->getPointer()+ret->getNbOfElems(),[&pt](long& val) { val = long(*pt++); });
   return ret;
 }
 
@@ -3702,7 +3702,7 @@ MCAuto<DataArrayInt32> DataArrayInt64::convertToInt32Arr() const
   MCAuto<DataArrayInt32> ret(DataArrayInt32::New());
   ret->alloc(this->getNumberOfTuples(),this->getNumberOfComponents());
   ret->copyStringInfoFrom(*this);
-  const std::int64_t *pt(this->begin());
+  const long *pt(this->begin());
   std::for_each(ret->getPointer(),ret->getPointer()+ret->getNbOfElems(),[&pt](std::int32_t& val) { val = std::int32_t(*pt++); });
   return ret;
 }

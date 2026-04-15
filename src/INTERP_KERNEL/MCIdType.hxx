@@ -32,7 +32,7 @@ typedef std::int32_t mcIdType;
 
 #else
 
-typedef std::int64_t mcIdType;
+typedef long mcIdType;  // ARM64: match med_int
 
 #endif
 
